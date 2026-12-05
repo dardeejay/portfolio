@@ -1,0 +1,41 @@
+---
+import type { Job } from "../data/profile";
+import { slugify } from "../lib/slug";
+
+interface Props {
+  job: Job;
+  /** Compact cards show the first bullet only and link to the full entry. */
+  compact?: boolean;
+}
+const { job, compact = false } = Astro.props;
+const id = slugify(job.company);
+const bullets = compact ? job.bullets.slice(0, 1) : job.bullets;
+---
+<div data-fade>
+<article
+  id={compact ? undefined : id}
+  class="group relative grid scroll-mt-24 gap-4 rounded-lg p-6 transition-colors sm:grid-cols-[10rem_1fr] sm:gap-8 hover:bg-slate-800/50 hover:shadow-[inset_0_1px_0_0_rgba(148,163,184,0.1)]"
+>
+  <p class="pt-1 font-display text-xs font-semibold uppercase tracking-widest text-slate-500">{job.period}</p>
+  <div>
+    <h3 class="font-display text-lg font-medium leading-snug text-slate-100">
+      {compact ? (
+        <a href={`/experience#${id}`} class="after:absolute after:inset-0 group-hover:text-accent">
+          {job.role} · <span class="whitespace-nowrap">{job.company}</span>
+        </a>
+      ) : (
+        <>{job.role} · <span class="text-accent">{job.company}</span></>
+      )}
+    </h3>
+    <p class="mt-1 text-xs uppercase tracking-wider text-slate-500">{job.location}</p>
+    <ul class:list={["mt-4 space-y-2 text-sm leading-relaxed", !compact && "list-none"]}>
+      {bullets.map((b) => (
+        <li class:list={[!compact && "relative pl-5 before:absolute before:left-0 before:top-[0.6em] before:h-1.5 before:w-1.5 before:rounded-full before:bg-accent/70"]}>{b}</li>
+      ))}
+    </ul>
+    <ul class="mt-4 flex flex-wrap gap-2" aria-label="Technologies used">
+      {job.tags.map((t) => <li class="tag">{t}</li>)}
+    </ul>
+  </div>
+</article>
+</div>

@@ -1,0 +1,22 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import StackCard, { type Tone } from "../components/StackCard.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import crab from "../assets/crab-nebula.jpg";
+import { projects } from "../data/profile";
+
+const tones: Tone[] = ["navy", "paper", "ink"];
+---
+<Base
+  title="Projects"
+  crumb="Projects"
+  description="Projects by Dardee Jay Calura: Noevora, an AI chat agent platform; Segara Hotels Subic; and Cosmic Canvas, a NASA image gallery."
+>
+  <PageHero eyebrow="Things I've built" title="Projects" image={crab} />
+  {projects.map((p, i) => (
+    <StackCard tone={tones[i % tones.length]}>
+      <ProjectCard project={p} flip={i % 2 === 1} />
+    </StackCard>
+  ))}
+</Base>

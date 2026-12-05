@@ -1,0 +1,25 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import StackCard, { type Tone } from "../components/StackCard.astro";
+import JobCard from "../components/JobCard.astro";
+import carina from "../assets/carina-nebula.jpg";
+import { experience } from "../data/profile";
+
+const tones: Tone[] = ["ink", "paper", "navy", "teal"];
+---
+<Base
+  title="Experience"
+  crumb="Experience"
+  description="Work experience of Dardee Jay Calura: Software Engineer at Nalu Services, Full-Stack Developer at Stratpoint, and AI engineering for InvizArts and Skydev Solutions."
+>
+  <PageHero eyebrow="Where I've worked" title="Experience" image={carina} />
+  {experience.map((job, i) => (
+    <StackCard tone={tones[i % tones.length]}>
+      <p class="mb-6 font-display text-sm uppercase tracking-[0.35em] text-accent">0{i + 1} / 0{experience.length}</p>
+      <div class="-mx-6">
+        <JobCard job={job} />
+      </div>
+    </StackCard>
+  ))}
+</Base>

@@ -1,0 +1,118 @@
+---
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import JobCard from "../components/JobCard.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import Icon from "../components/Icon.astro";
+import Portrait from "../components/Portrait.astro";
+import jupiter from "../assets/jupiter.png";
+import crab from "../assets/crab-nebula.jpg";
+import { profile, experience, projects, nav } from "../data/profile";
+
+---
+<Base
+  title={`${profile.name} | Software Engineer, AI & Full-Stack`}
+  description="Dardee Jay Calura is a software engineer in the Philippines building AI chat agents, RAG pipelines and full-stack web platforms with Next.js, TypeScript, NestJS and Docker."
+>
+  <!-- Hero: star layers, name and Jupiter each drift at a different speed. -->
+  <section data-stack class="h-[100svh] min-h-[560px] overflow-hidden bg-night" aria-labelledby="hero-title">
+    <div class="stars-far absolute -inset-y-1/2 inset-x-0 animate-twinkle" data-speed="-0.7" aria-hidden="true"></div>
+    <div class="stars absolute -inset-y-1/2 inset-x-0" data-speed="-0.4" aria-hidden="true"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(29,78,216,0.18),transparent_60%)]" aria-hidden="true"></div>
+
+    <div class="relative z-0 flex h-full flex-col items-center px-6 pt-[22vh] text-center" data-speed="-0.5">
+      <h1 id="hero-title" class="display animate-appear text-5xl sm:text-7xl lg:text-8xl xl:text-9xl">
+        Dardee Jay<br />Calura
+      </h1>
+      <p class="mt-6 max-w-xl animate-appear-late text-base font-extralight text-slate-300 sm:text-xl">
+        {profile.role} building AI chat agents and full-stack web apps.
+      </p>
+      <ul class="mt-8 flex animate-appear-late flex-wrap justify-center gap-x-6 gap-y-2 font-display text-xs uppercase tracking-[0.3em]">
+        {nav.map((l) => <li><a href={l.href} class="text-slate-400 transition-colors hover:text-accent">{l.label}</a></li>)}
+      </ul>
+    </div>
+
+    <!-- Jupiter sits in front of the name and rises over it on scroll. -->
+    <div class="absolute inset-x-0 -bottom-10 z-10 mx-auto w-full max-w-4xl md:-bottom-48" data-speed="0.15" aria-hidden="true">
+      <div class="animate-rise">
+        <Image src={jupiter} alt="" widths={[640, 1080, 1323]} sizes="(min-width: 896px) 896px, 100vw" loading="eager" class="w-full" />
+      </div>
+    </div>
+    <a href="#statement" class="absolute bottom-8 left-1/2 z-20 -translate-x-1/2 text-slate-300 hover:text-accent" aria-label="Scroll to introduction">
+      <svg class="h-8 w-8 animate-bounce" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+    </a>
+  </section>
+
+  <!-- Statement: white card, a nod to Cosmic Canvas's APOD screen. -->
+  <section id="statement" data-stack class="grid min-h-[100svh] place-items-center bg-[#f5f5f7] px-6 text-night">
+    <div class="mx-auto max-w-6xl text-center">
+      <h2 class="font-display text-4xl font-bold uppercase leading-[0.95] tracking-tight sm:text-7xl 2xl:text-8xl" data-fade>
+        I build AI<br />chat agents &amp;<br /><span class="text-[#0d9488]">web apps</span>.
+      </h2>
+      <p class="mx-auto mt-8 max-w-2xl text-lg text-slate-600" data-fade>{profile.summary}</p>
+    </div>
+  </section>
+
+  <!-- About: teal card -->
+  <section data-stack class="grid min-h-[100svh] place-items-center bg-accent px-6 py-28 text-night" aria-labelledby="about-title">
+    <div class="mx-auto w-full max-w-6xl">
+      <h2 id="about-title" class="reveal font-display text-4xl font-bold uppercase tracking-tight sm:text-6xl">About</h2>
+      <div class="mt-12 grid items-center gap-14 md:grid-cols-[3fr_2fr]">
+      <div class="space-y-5 text-lg leading-relaxed text-night/80" data-fade>
+        <p>
+          I'm a software engineer based in {profile.location}. At <strong class="font-medium text-night">Nalu Services</strong> I lead a
+          three-person team and built <strong class="font-medium text-night">Noevora</strong>, a multi-tenant platform for AI chat agents with
+          RAG, MCP skills and a streaming widget that embeds on WordPress, Shopify, or any framework.
+        </p>
+        <p>
+          I've also migrated internal tools from OutSystems to Next.js and NestJS, and built an AI training simulation module for the
+          U.S. Marines.
+        </p>
+        <a href="/about" class="inline-flex items-center gap-1 font-medium text-night underline-offset-4 hover:underline">
+          More about me <Icon name="arrow" class="h-4 w-4" />
+        </a>
+      </div>
+      <div data-fade class="mx-auto w-full max-w-[280px] text-night md:ml-auto md:mr-3">
+        <Portrait widths={[280, 560]} sizes="280px" />
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience: near-black card -->
+  <section data-stack class="min-h-[100svh] bg-[#1d1d1f] px-6 py-28" aria-labelledby="exp-title">
+    <div class="mx-auto max-w-6xl">
+      <h2 id="exp-title" class="display reveal text-4xl sm:text-6xl">Experience</h2>
+      <div class="-mx-6 mt-12 space-y-2">
+        {experience.map((job) => <JobCard job={job} compact />)}
+      </div>
+      <a href="/experience" class="link-arrow mt-8">View full experience <Icon name="arrow" class="h-4 w-4" /></a>
+    </div>
+  </section>
+
+  <!-- Projects: deep navy card -->
+  <section data-stack class="min-h-[100svh] bg-[#112240] px-6 py-28" aria-labelledby="proj-title">
+    <div class="mx-auto max-w-6xl">
+      <h2 id="proj-title" class="display reveal text-4xl sm:text-6xl">Projects</h2>
+      <div class="mt-16 space-y-24">
+        {projects.slice(0, 2).map((p, i) => <ProjectCard project={p} flip={i % 2 === 1} />)}
+      </div>
+      <a href="/projects" class="link-arrow mt-16">All projects <Icon name="arrow" class="h-4 w-4" /></a>
+    </div>
+  </section>
+
+  <!-- Contact: nebula card with parallax -->
+  <section data-stack class="flex h-[100svh] min-h-[520px] items-center justify-center overflow-hidden bg-night text-center" aria-labelledby="cta-title">
+    <div class="absolute -inset-y-[30%] inset-x-0" data-speed="-0.4" aria-hidden="true">
+      <Image src={crab} alt="" widths={[640, 960]} sizes="100vw" class="h-full w-full object-cover opacity-50" />
+    </div>
+    <div class="stars absolute -inset-y-1/2 inset-x-0" data-speed="0.2" aria-hidden="true"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-night/70 via-night/20 to-night" aria-hidden="true"></div>
+    <div class="relative px-6">
+      <h2 id="cta-title" class="display text-5xl sm:text-7xl lg:text-8xl" data-fade>Let's build<br />something</h2>
+      <a href="/contact" class="mt-10 inline-block rounded border border-accent px-8 py-4 font-display text-sm uppercase tracking-[0.3em] text-accent transition hover:bg-accent/10">
+        Get in touch
+      </a>
+    </div>
+  </section>
+</Base>

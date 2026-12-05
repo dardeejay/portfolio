@@ -1,0 +1,201 @@
+---
+import { getImage } from "astro:assets";
+import portrait from "../assets/me.jpg";
+import ogSource from "../assets/space.jpg";
+import Footer from "../components/Footer.astro";
+import { experience, nav, profile } from "../data/profile";
+import { cleanPath } from "../lib/path";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+  /** Breadcrumb label for sub-pages; omit on the home page. */
+  crumb?: string;
+  noindex?: boolean;
+}
+
+const { title, description, crumb, noindex = false } = Astro.props;
+const site = Astro.site!;
+const canonical = new URL(cleanPath(Astro.url.pathname), site).href;
+const fullTitle = crumb ? `${title} | ${profile.name}` : title;
+
+const og = await getImage({ src: ogSource, width: 1200, height: 630, fit: "cover", format: "jpg" });
+const ogUrl = new URL(og.src, site).href;
+const photo = await getImage({ src: portrait, width: 800, format: "jpg" });
+
+const personId = new URL("/#person", site).href;
+const graph: Record<string, unknown>[] = [
+  {
+    "@type": "Person",
+    "@id": personId,
+    name: profile.name,
+    url: site.href,
+    image: new URL(photo.src, site).href,
+    jobTitle: profile.role,
+    description: profile.summary,
+    email: `mailto:${profile.email}`,
+    address: { "@type": "PostalAddress", addressLocality: "Olongapo City", addressCountry: "PH" },
+    worksFor: { "@type": "Organization", name: experience[0].company },
+    alumniOf: { "@type": "CollegeOrUniversity", name: "Gordon College" },
+    sameAs: Object.values(profile.socials),
+    knowsAbout: ["Software Engineering", "Next.js", "TypeScript", "RAG", "AI Agents", "LangChain", "NestJS", "Docker"],
+  },
+  {
+    "@type": "WebSite",
+    "@id": new URL("/#website", site).href,
+    url: site.href,
+    name: profile.name,
+    publisher: { "@id": personId },
+  },
+];
+if (crumb) {
+  graph.push({
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: site.href },
+      { "@type": "ListItem", position: 2, name: crumb, item: canonical },
+    ],
+  });
+}
+const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": graph });
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={profile.name} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#0f172a" />
+
+    <meta property="og:type" content={crumb ? "website" : "profile"} />
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogUrl} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600&display=swap"
+    />
+    <script is:inline>document.documentElement.classList.add("js");</script>
+    <script type="application/ld+json" set:html={jsonLd} />
+  </head>
+  <body class="relative min-h-screen overflow-x-hidden">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded focus:bg-accent focus:px-4 focus:py-2 focus:text-night">
+      Skip to content
+    </a>
+    <!-- Cursor spotlight, as on brittanychiang.com -->
+    <div id="spotlight" aria-hidden="true" class="pointer-events-none fixed inset-0 z-30 transition duration-300"></div>
+    <main id="main">
+      <slot />
+    </main>
+    <Footer links={nav} />
+
+    <!-- Floating chat assistant: a Noevora agent. The embed key is public by design;
+         the agent only answers on origins allowed in its Noevora settings. -->
+    <script is:inline src="https://dreamit.naluservices.com/assets/chatbot.min.js" defer></script>
+    <my-chatbot-widget
+      api-url="https://dreamit.naluservices.com/api/v1/agents/trWlF"
+      embed-key="pub_925e83dda981422aaa2f13a478fb0bee"
+    ></my-chatbot-widget>
+
+    <script>
+      // Reveal wipe on headings (from Cosmic Canvas).
+      const io = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("is-visible");
+              io.unobserve(e.target);
+            }
+          }),
+        { rootMargin: "0px 0px -12% 0px" },
+      );
+      document.querySelectorAll(".reveal, [data-fade]").forEach((el) => io.observe(el));
+
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      // Spotlight follows the pointer on devices with a mouse.
+      const spot = document.getElementById("spotlight")!;
+      if (matchMedia("(pointer: fine)").matches) {
+        addEventListener("pointermove", (e) => {
+          spot.style.background = `radial-gradient(600px at ${e.clientX}px ${e.clientY}px, rgba(29, 78, 216, 0.15), transparent 80%)`;
+        });
+      }
+
+      // Stacking cards: a card taller than the screen sticks once its bottom
+      // reaches the bottom of the screen, so all its content is seen first.
+      const cards = [...document.querySelectorAll<HTMLElement>("[data-stack]")];
+      // Parallax layers move by their parent's distance from the screen centre.
+      // That distance uses the parent's normal-flow position, because a stuck
+      // card stops moving on screen while the page keeps scrolling.
+      const layers = [...document.querySelectorAll<HTMLElement>("[data-speed]")].map((el) => ({
+        el,
+        speed: Number(el.dataset.speed),
+        top: 0,
+        height: 0,
+      }));
+
+      const measure = () => {
+        cards.forEach((c) => (c.style.position = "relative"));
+        for (const l of layers) {
+          const box = l.el.parentElement!.getBoundingClientRect();
+          l.top = box.top + scrollY;
+          l.height = box.height;
+        }
+        cards.forEach((c) => {
+          c.style.position = "";
+          c.style.top = `${Math.min(0, innerHeight - c.offsetHeight)}px`;
+        });
+      };
+
+      const update = () => {
+        const mid = innerHeight / 2;
+        for (const l of layers) {
+          const top = l.top - scrollY;
+          if (top + l.height < -innerHeight || top > innerHeight * 2) continue;
+          const offset = (top + l.height / 2 - mid) * l.speed;
+          l.el.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
+        }
+        ticking = false;
+      };
+
+      let ticking = false;
+      const queue = () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      };
+
+      measure();
+      const remeasure = () => {
+        measure();
+        queue();
+      };
+      // Content can change height (images, fonts) and so can the screen.
+      new ResizeObserver(remeasure).observe(document.body);
+      addEventListener("resize", remeasure);
+      if (layers.length && !reduced) {
+        addEventListener("scroll", queue, { passive: true });
+        update();
+      }
+    </script>
+  </body>
+</html>

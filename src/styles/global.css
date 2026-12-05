@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Space Explorer";
+  src: url("/fonts/SPACE-EXPLORER.woff") format("woff");
+  font-display: swap;
+}
+
+@theme {
+  /* Background taken from brittanychiang.com (Tailwind slate-900); accent is its teal-300. */
+  --color-night: #0f172a;
+  --color-night-2: #131d33;
+  --color-accent: #5eead4;
+  --font-display: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-body: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-logo: "Space Explorer", var(--font-display);
+
+  --animate-appear: appear 1.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-appear-late: appear-late 1.2s 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-rise: rise 2s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-twinkle: twinkle 4s ease-in-out infinite alternate;
+
+  @keyframes appear {
+    from { opacity: 0; transform: translateY(-6rem); }
+  }
+  @keyframes appear-late {
+    from { opacity: 0; transform: translateY(-2rem); }
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(40%); }
+  }
+  @keyframes twinkle {
+    from { opacity: 0.35; }
+    to { opacity: 1; }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-night font-body font-light text-slate-400 antialiased;
+  }
+  ::selection {
+    @apply bg-accent/30 text-white;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-accent;
+  }
+}
+
+@layer components {
+  /* Cosmic Canvas heading: huge, bold, uppercase. */
+  .display {
+    @apply font-display font-bold uppercase leading-[0.95] tracking-tight text-slate-100;
+  }
+
+  /* Cosmic Canvas "reveal": a solid block wipes away to uncover the heading.
+     Only hidden behind the block when JS runs, so the text never stays covered. */
+  .reveal {
+    @apply relative w-fit;
+  }
+  .js .reveal::after {
+    content: "";
+    @apply absolute inset-0 origin-right bg-current;
+    transition: transform 0.9s cubic-bezier(0.7, 0, 0.2, 1) 0.15s;
+  }
+  .js .reveal.is-visible::after {
+    transform: scaleX(0);
+  }
+
+  /* Fade-up on scroll (replaces AOS from Cosmic Canvas). */
+  .js [data-fade] {
+    opacity: 0;
+    transform: translateY(2rem);
+    transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .js [data-fade].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Stacking cards: each section sticks and the next one slides over it.
+     Base.astro lowers `top` for cards taller than the screen so their end shows first. */
+  [data-stack] {
+    @apply sticky top-0;
+  }
+
+  /* Light cards: remap the slate scale so the same components read dark-on-light. */
+  .tone-light {
+    --color-slate-100: #0f172a;
+    --color-slate-200: #1e293b;
+    --color-slate-300: #334155;
+    --color-slate-400: #475569;
+    --color-slate-500: #556070;
+    --color-slate-800: #e2e8f0;
+    --color-accent: #0f766e;
+    color: var(--color-slate-400);
+  }
+  .tone-teal {
+    --color-slate-400: #134e4a;
+    --color-slate-500: #115e59;
+    --color-slate-800: #99f6e4;
+    --color-accent: #0f172a;
+  }
+
+  .tag {
+    @apply rounded-full bg-accent/10 px-3 py-1 text-xs font-medium leading-5 text-accent;
+  }
+
+  .link-arrow {
+    @apply inline-flex items-center gap-1 font-medium text-slate-200 transition-colors hover:text-accent;
+  }
+
+  /* Starfield painted with layered gradients; no image request. */
+  .stars {
+    background-image:
+      radial-gradient(1px 1px at 20px 30px, #fff, transparent),
+      radial-gradient(1px 1px at 120px 80px, #cbd5e1, transparent),
+      radial-gradient(1.5px 1.5px at 200px 160px, #fff, transparent),
+      radial-gradient(1px 1px at 280px 40px, #e2e8f0, transparent),
+      radial-gradient(1px 1px at 340px 220px, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 60px 260px, #99f6e4, transparent);
+    background-size: 380px 300px;
+  }
+  .stars-far {
+    background-image:
+      radial-gradient(1px 1px at 50px 90px, #94a3b8, transparent),
+      radial-gradient(1px 1px at 170px 20px, #64748b, transparent),
+      radial-gradient(1px 1px at 230px 190px, #94a3b8, transparent),
+      radial-gradient(1px 1px at 90px 210px, #64748b, transparent);
+    background-size: 260px 240px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

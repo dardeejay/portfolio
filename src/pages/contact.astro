@@ -1,0 +1,50 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import StackCard from "../components/StackCard.astro";
+import Icon from "../components/Icon.astro";
+import space from "../assets/space.jpg";
+import { profile } from "../data/profile";
+
+const channels = [
+  { label: "Email", value: profile.email, href: `mailto:${profile.email}`, icon: "mail" as const },
+  { label: "LinkedIn", value: "in/dardee-jay-calura", href: profile.socials.linkedin, icon: "linkedin" as const },
+  { label: "GitHub", value: "@dardeejay", href: profile.socials.github, icon: "github" as const },
+];
+---
+<Base
+  title="Contact"
+  crumb="Contact"
+  description="Contact Dardee Jay Calura, software engineer, by email, LinkedIn or GitHub for full-stack and AI engineering work."
+>
+  <PageHero eyebrow="What's next" title="Get in touch" image={space} />
+  <StackCard tone="teal">
+  <div class="mx-auto max-w-3xl text-center">
+    <p class="text-lg leading-relaxed" data-fade>
+      I'm open to full-stack and AI engineering roles and freelance projects. Email is the fastest way to reach me.
+    </p>
+    <a
+      href={`mailto:${profile.email}`}
+      class="mt-10 inline-block rounded bg-night px-10 py-5 font-display text-sm uppercase tracking-[0.3em] text-[#5eead4] transition hover:-translate-y-0.5 hover:shadow-lg"
+    >
+      Say hello
+    </a>
+    <ul class="mt-20 grid gap-4 text-left sm:grid-cols-3">
+      {channels.map((c) => (
+        <li data-fade>
+          <a
+            href={c.href}
+            target={c.icon === "mail" ? undefined : "_blank"}
+            rel={c.icon === "mail" ? undefined : "me noopener"}
+            class="group block rounded-lg border border-night/10 bg-white/30 p-5 transition hover:-translate-y-1 hover:bg-white/50"
+          >
+            <Icon name={c.icon} class="h-6 w-6 text-accent" />
+            <p class="mt-3 font-display text-sm uppercase tracking-widest text-slate-100">{c.label}</p>
+            <p class="mt-1 break-all text-sm group-hover:text-accent">{c.value}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+  </StackCard>
+</Base>

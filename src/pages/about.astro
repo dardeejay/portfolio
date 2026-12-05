@@ -1,0 +1,59 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import StackCard from "../components/StackCard.astro";
+import Portrait from "../components/Portrait.astro";
+import blackhole from "../assets/blackhole.png";
+import { profile, skills, education } from "../data/profile";
+---
+<Base
+  title="About"
+  crumb="About"
+  description="About Dardee Jay Calura, a software engineer in Olongapo City, Philippines, working with TypeScript, Next.js, NestJS, Python, LangChain, RAG and Docker."
+>
+  <PageHero eyebrow="Who I am" title="About me" image={blackhole} />
+  <StackCard tone="paper">
+  <div class="grid gap-16 md:grid-cols-[3fr_2fr]">
+    <div class="space-y-5 text-lg leading-relaxed" data-fade>
+      <p>{profile.summary}</p>
+      <p>
+        Since 2023 I've worked at <span class="text-slate-100">Nalu Services</span>, where I lead a three-person team and built{" "}
+        <a href="/projects#noevora" class="text-accent hover:underline">Noevora</a>: multi-tenant AI chat agents with a RAG knowledge
+        base, MCP-powered skills, a streaming widget that embeds on WordPress, Shopify, or any framework, plus the security for its public chat access.
+      </p>
+      <p>
+        Alongside that I've rebuilt CCLEX internal tools from OutSystems into a Next.js and NestJS microservices monorepo at Stratpoint,
+        built an LLM-driven training simulation with voiced characters at InvizArts, and at Skydev built a restaurant menu CMS and
+        ordering system and worked on live-streaming features, practicing XP with pairing and TDD.
+      </p>
+      <p>Right now I'm learning <span class="text-slate-100">n8n</span>.</p>
+    </div>
+    <div data-fade>
+      <Portrait class="mb-14 max-w-xs text-slate-300" widths={[320, 480, 640]} sizes="(min-width: 768px) 320px, 80vw" />
+      <h2 class="display text-2xl">Education</h2>
+      <ul class="mt-6 space-y-6">
+        {education.map((e) => (
+          <li class="border-l border-accent/40 pl-4">
+            <p class="font-display font-medium text-slate-100">{e.school}</p>
+            <p class="text-sm">{e.detail} · {e.place}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+  </StackCard>
+
+  <StackCard tone="ink" aria-labelledby="skills-title">
+    <h2 id="skills-title" class="display reveal text-4xl sm:text-6xl">Skills</h2>
+    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {skills.map((s) => (
+        <div class="rounded-lg border border-white/5 bg-night-2 p-6 transition-colors hover:border-accent/40" data-fade>
+          <h3 class="font-display text-sm uppercase tracking-[0.25em] text-accent">{s.group}</h3>
+          <ul class="mt-4 flex flex-wrap gap-2">
+            {s.items.map((i) => <li class="rounded bg-slate-800/70 px-2.5 py-1 text-sm text-slate-300">{i}</li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </StackCard>
+</Base>
