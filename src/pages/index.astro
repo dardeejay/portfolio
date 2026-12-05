@@ -95,7 +95,7 @@ import { profile, experience, projects, nav } from "../data/profile";
     <div class="mx-auto max-w-6xl">
       <h2 id="proj-title" class="display reveal text-4xl sm:text-6xl">Projects</h2>
       <div class="mt-16 space-y-24">
-        {projects.slice(0, 2).map((p, i) => <ProjectCard project={p} flip={i % 2 === 1} />)}
+        {projects.slice(0, 3).map((p, i) => <ProjectCard project={p} flip={i % 2 === 1} />)}
       </div>
       <a href="/projects" class="link-arrow mt-16">All projects <Icon name="arrow" class="h-4 w-4" /></a>
     </div>

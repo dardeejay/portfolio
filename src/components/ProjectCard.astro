@@ -1,6 +1,8 @@
 ---
 import { Image } from "astro:assets";
 import noevora from "../assets/noevora.png";
+import segara from "../assets/segara.png";
+import schematic from "../assets/schematic.png";
 import carina from "../assets/carina-nebula.jpg";
 import crab from "../assets/crab-nebula.jpg";
 import space from "../assets/space.jpg";
@@ -12,7 +14,7 @@ interface Props {
   flip?: boolean;
 }
 const { project, flip = false } = Astro.props;
-const images = { noevora, carina, crab, space };
+const images = { noevora, schematic, segara, carina, crab, space };
 const href = project.url ?? project.repo!;
 const host = new URL(href).host.replace(/^www\./, "");
 ---

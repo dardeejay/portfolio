@@ -96,7 +96,7 @@ export type Project = {
   repo?: string;
   description: string;
   tags: string[];
-  image: "noevora" | "carina" | "crab" | "space";
+  image: "noevora" | "schematic" | "segara" | "carina" | "crab" | "space";
   /** True when `image` is a screenshot of the project, not cover art. */
   screenshot?: boolean;
 };
@@ -113,13 +113,24 @@ export const projects: Project[] = [
     screenshot: true,
   },
   {
+    slug: "schematic",
+    name: "Schematic for WooCommerce",
+    url: "https://hawkenterprises.com/schematic/1/",
+    description:
+      "A WordPress plugin that turns exploded parts diagrams into shoppable pages. Each numbered part on the drawing matches a kit in a table with its description, a zoomable kit preview and an Add to Cart button. Built for Hawk Enterprises, a floor-care equipment maker.",
+    tags: ["PHP", "WordPress", "WooCommerce", "JavaScript"],
+    image: "schematic",
+    screenshot: true,
+  },
+  {
     slug: "segara",
     name: "Segara Hotels Subic",
     url: "https://segarareact.vercel.app",
     description:
       "A brochure-style website for Segara Hotels showcasing services, amenities and rooms, with Facebook Messenger and email integration for guest inquiries.",
     tags: ["React", "JavaScript", "Bootstrap 5", "CSS"],
-    image: "crab",
+    image: "segara",
+    screenshot: true,
   },
   {
     slug: "cosmic-canvas",
@@ -152,6 +163,6 @@ export const education = [
 export const nav = [
   { href: "/about", label: "About", description: "Background, skills and education." },
   { href: "/experience", label: "Experience", description: "Roles at Nalu Services, Stratpoint, InvizArts and Skydev." },
-  { href: "/projects", label: "Projects", description: "Noevora, Segara Hotels and Cosmic Canvas." },
+  { href: "/projects", label: "Projects", description: "Noevora, Schematic for WooCommerce, Segara Hotels and Cosmic Canvas." },
   { href: "/contact", label: "Contact", description: "Email, LinkedIn and GitHub." },
 ];
