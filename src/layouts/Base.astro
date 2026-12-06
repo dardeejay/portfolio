@@ -153,8 +153,30 @@ const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": grap
         height: 0,
       }));
 
+      // Sideways sections: on wider screens the section is made taller by the track's
+      // overflow, and scrolling through that extra height slides the track left while
+      // it is pinned. Phones (and reduced motion) keep the swipeable row.
+      const wide = matchMedia("(min-width: 768px)");
+      const slides = [...document.querySelectorAll<HTMLElement>("[data-hscroll]")].map((section) => ({
+        section,
+        pin: section.querySelector<HTMLElement>("[data-pin]")!,
+        track: section.querySelector<HTMLElement>("[data-track]")!,
+        distance: 0,
+      }));
+
       const measure = () => {
-        cards.forEach((c) => (c.style.position = "relative"));
+        for (const s of slides) {
+          const pinned = wide.matches && !reduced;
+          s.section.toggleAttribute("data-pinned", pinned);
+          s.track.style.transform = "";
+          s.distance = pinned ? Math.max(0, s.track.scrollWidth - s.track.clientWidth) : 0;
+          s.section.style.height = pinned ? `${s.pin.offsetHeight + s.distance}px` : "";
+        }
+        // Unstick every card (and drop its offset) to read normal-flow positions.
+        cards.forEach((c) => {
+          c.style.position = "relative";
+          c.style.top = "0px";
+        });
         for (const l of layers) {
           const box = l.el.parentElement!.getBoundingClientRect();
           l.top = box.top + scrollY;
@@ -173,6 +195,13 @@ const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": grap
           if (top + l.height < -innerHeight || top > innerHeight * 2) continue;
           const offset = (top + l.height / 2 - mid) * l.speed;
           l.el.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
+        }
+        for (const s of slides) {
+          // The section scrolls normally until its pinned part has slid all the way.
+          if (!s.distance) continue;
+          const travel = s.section.offsetHeight - s.pin.offsetHeight;
+          const p = travel > 0 ? Math.min(1, Math.max(0, -s.section.getBoundingClientRect().top / travel)) : 0;
+          s.track.style.transform = `translate3d(${(-p * s.distance).toFixed(1)}px, 0, 0)`;
         }
         ticking = false;
       };
@@ -193,7 +222,7 @@ const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": grap
       // Content can change height (images, fonts) and so can the screen.
       new ResizeObserver(remeasure).observe(document.body);
       addEventListener("resize", remeasure);
-      if (layers.length && !reduced) {
+      if ((layers.length || slides.length) && !reduced) {
         addEventListener("scroll", queue, { passive: true });
         update();
       }

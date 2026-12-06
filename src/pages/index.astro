@@ -113,14 +113,18 @@ const stack = skills.map((g) => ({ group: g.group, items: g.items.filter((i) => 
     </div>
   </section>
 
-  <!-- Projects: deep navy card -->
-  <section data-stack class="min-h-[100svh] bg-[#112240] px-6 py-28" aria-labelledby="proj-title">
-    <div class="mx-auto max-w-6xl">
+  <!-- Projects: deep navy card. On wider screens, scrolling down slides the projects sideways (see `[data-hscroll]`). -->
+  <section data-stack data-hscroll class="group overflow-clip bg-[#112240] px-6" aria-labelledby="proj-title">
+    <div data-pin class="mx-auto flex min-h-[100svh] max-w-6xl flex-col justify-center py-28 group-data-[pinned]:sticky group-data-[pinned]:top-0 group-data-[pinned]:h-[100svh] group-data-[pinned]:py-0">
       <h2 id="proj-title" class="display reveal text-4xl sm:text-6xl">Projects</h2>
-      <div class="mt-16 space-y-24">
-        {projects.slice(0, 3).map((p, i) => <ProjectCard project={p} flip={i % 2 === 1} />)}
-      </div>
-      <a href="/projects" class="link-arrow mt-16">All projects <Icon name="arrow" class="h-4 w-4" /></a>
+      <ol data-track class="mt-12 flex snap-x snap-mandatory gap-16 overflow-x-auto pb-6 pl-3 will-change-transform group-data-[pinned]:snap-none group-data-[pinned]:overflow-visible">
+        {projects.slice(0, 3).map((p) => (
+          <li class="w-full shrink-0 snap-start">
+            <ProjectCard project={p} />
+          </li>
+        ))}
+      </ol>
+      <a href="/projects" class="link-arrow mt-10 self-start">All projects <Icon name="arrow" class="h-4 w-4" /></a>
     </div>
   </section>
 

@@ -88,6 +88,10 @@
     @apply sticky top-0;
   }
 
+  /* Sideways scroll: without JS (or with reduced motion) the track is a swipeable row.
+     With JS, Base.astro sets `data-pinned`, makes the section tall, and moves the track
+     sideways while its content stays pinned. */
+
   /* Light cards: remap the slate scale so the same components read dark-on-light. */
   .tone-light {
     --color-slate-100: #0f172a;
