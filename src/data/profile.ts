@@ -147,12 +147,12 @@ export const projects: Project[] = [
 export const skills: { group: string; items: string[] }[] = [
   {
     group: "AI & Data Science",
-    items: ["OpenAI API", "LangChain", "LangGraph", "RAG", "AI Agents", "Tool Calling", "MCP", "Text-to-Speech", "Open-weight LLMs", "Vector Databases", "Weaviate", "pgvector", "Ollama", "LM Studio", "Hugging Face", "PyTorch", "TensorFlow", "scikit-learn", "pandas", "NumPy", "Jupyter", "Google Colab", "Matplotlib", "Plotly", "Power BI", "Tableau"],
+    items: ["OpenAI API", "Anthropic API", "Gemini API", "LangChain", "LangGraph", "RAG", "AI Agents", "Tool Calling", "MCP", "Text-to-Speech", "Open-weight LLMs", "Vector Databases", "Weaviate", "pgvector", "Ollama", "LM Studio", "Hugging Face", "PyTorch", "TensorFlow", "scikit-learn", "pandas", "NumPy", "Jupyter", "Google Colab", "Matplotlib", "Plotly", "Power BI", "Tableau"],
   },
-  { group: "Languages", items: ["TypeScript", "JavaScript", "Python", "PHP", "SQL"] },
-  { group: "Frameworks", items: ["Next.js", "NestJS", "React", "WordPress", "Node.js", "React Native", "FastAPI", "Express", "Astro", "Django"] },
-  { group: "Data", items: ["PostgreSQL", "SQL Server", "Supabase", "Redis", "MySQL", "Firebase", "Prisma", "phpMyAdmin", "REST APIs", "Job Queues"] },
-  { group: "DevOps & Tools", items: ["Docker", "GitHub Actions", "AWS", "Claude Code", "Kubernetes", "Coolify", "Linux", "Git", "GitHub", "GitLab", "GCP", "Azure", "Postman", "Jest"] },
+  { group: "Languages", items: ["TypeScript", "JavaScript", "Python", "PHP", "Java", "C#", "Go", "C", "C++", "Dart", "Kotlin", "Swift", "HTML", "CSS", "Bash", "SQL"] },
+  { group: "Frameworks", items: ["Next.js", "NestJS", "React", "WordPress", "Node.js", "React Native", "FastAPI", "Express", "Astro", "Laravel", "Django", "Tailwind CSS", "jQuery", "Storybook", "WooCommerce", "Shopify"] },
+  { group: "Data", items: ["PostgreSQL", "SQL Server", "Supabase", "Redis", "MySQL", "Firebase", "Prisma", "phpMyAdmin", "REST APIs", "Microservices", "JWT Auth", "SSE Streaming", "Job Queues"] },
+  { group: "DevOps & Tools", items: ["Docker", "GitHub Actions", "AWS", "Claude Code", "Kubernetes", "Coolify", "Vercel", "Cloudflare", "Nginx", "n8n", "Linux", "Git", "GitHub", "GitLab", "GCP", "Azure", "Playwright", "Cypress", "Jest", "Postman"] },
   { group: "Project & Collaboration", items: ["Jira", "Notion", "Slack", "Figma", "Linear", "YouTrack", "Trello", "monday.com", "Obsidian", "Miro", "Google Workspace", "Discord", "Google Meet", "Zoom", "Microsoft Teams"] },
 ];
 

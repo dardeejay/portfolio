@@ -1,8 +1,11 @@
 import type { SimpleIcon } from "simple-icons";
 import {
-  siLangchain, siLanggraph, siOllama, siLmstudio, siModelcontextprotocol, siClaude,
+  siLangchain, siLanggraph, siOllama, siLmstudio, siModelcontextprotocol, siClaude, siAnthropic, siGooglegemini,
+  siLaravel, siTailwindcss, siJquery, siStorybook, siWoocommerce, siShopify,
+  siVercel, siCloudflare, siNginx, siN8n, siCypress,
   siHuggingface, siPytorch, siTensorflow, siScikitlearn, siPandas, siNumpy, siJupyter, siGooglecolab, siPlotly,
   siTypescript, siJavascript, siPython, siPhp,
+  siGo, siC, siCplusplus, siDart, siKotlin, siSwift, siHtml5, siCss, siGnubash,
   siNodedotjs, siNestjs, siExpress, siFastapi, siNextdotjs, siReact, siAstro, siDjango, siWordpress,
   siPostgresql, siMysql, siSupabase, siFirebase, siRedis, siPrisma, siPhpmyadmin,
   siDocker, siKubernetes, siLinux, siGit, siGithubactions, siCoolify, siGooglecloud, siPostman, siJest,
@@ -16,6 +19,9 @@ import sqlServer from "../assets/logos/sql-server.svg";
 import slack from "../assets/logos/slack.svg";
 import youtrack from "../assets/logos/youtrack.svg";
 import matplotlib from "../assets/logos/matplotlib.svg";
+import java from "../assets/logos/java.svg";
+import csharp from "../assets/logos/csharp.svg";
+import playwright from "../assets/logos/playwright.svg";
 
 /** A simple-icons glyph, or a full-color SVG file. */
 export type SkillIcon = SimpleIcon | ImageMetadata;
@@ -25,6 +31,8 @@ export type SkillIcon = SimpleIcon | ImageMetadata;
  * Skills without an entry (concepts, or brands with no free logo) render as text.
  */
 export const skillIcons: Record<string, SkillIcon> = {
+  "Anthropic API": siAnthropic,
+  "Gemini API": siGooglegemini,
   LangChain: siLangchain,
   LangGraph: siLanggraph,
   Ollama: siOllama,
@@ -45,6 +53,17 @@ export const skillIcons: Record<string, SkillIcon> = {
   JavaScript: siJavascript,
   Python: siPython,
   PHP: siPhp,
+  Java: java,
+  "C#": csharp,
+  Go: siGo,
+  C: siC,
+  "C++": siCplusplus,
+  Dart: siDart,
+  Kotlin: siKotlin,
+  Swift: siSwift,
+  HTML: siHtml5,
+  CSS: siCss,
+  Bash: siGnubash,
   "Node.js": siNodedotjs,
   NestJS: siNestjs,
   Express: siExpress,
@@ -53,7 +72,13 @@ export const skillIcons: Record<string, SkillIcon> = {
   React: siReact,
   "React Native": siReact,
   Astro: siAstro,
+  Laravel: siLaravel,
   Django: siDjango,
+  "Tailwind CSS": siTailwindcss,
+  jQuery: siJquery,
+  Storybook: siStorybook,
+  WooCommerce: siWoocommerce,
+  Shopify: siShopify,
   WordPress: siWordpress,
   PostgreSQL: siPostgresql,
   "SQL Server": sqlServer,
@@ -71,6 +96,12 @@ export const skillIcons: Record<string, SkillIcon> = {
   GitLab: siGitlab,
   "GitHub Actions": siGithubactions,
   Coolify: siCoolify,
+  Vercel: siVercel,
+  Cloudflare: siCloudflare,
+  Nginx: siNginx,
+  n8n: siN8n,
+  Playwright: playwright,
+  Cypress: siCypress,
   AWS: aws,
   GCP: siGooglecloud,
   Azure: azure,
