@@ -5,6 +5,8 @@ import StackCard from "../components/StackCard.astro";
 import Portrait from "../components/Portrait.astro";
 import blackhole from "../assets/blackhole.png";
 import { profile, skills, education } from "../data/profile";
+import SkillLogo from "../components/SkillLogo.astro";
+import { skillIcons } from "../lib/skill-icons";
 ---
 <Base
   title="About"
@@ -46,14 +48,25 @@ import { profile, skills, education } from "../data/profile";
   <StackCard tone="ink" aria-labelledby="skills-title">
     <h2 id="skills-title" class="display reveal text-4xl sm:text-6xl">Skills</h2>
     <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {skills.map((s) => (
-        <div class="rounded-lg border border-white/5 bg-night-2 p-6 transition-colors hover:border-accent/40" data-fade>
-          <h3 class="font-display text-sm uppercase tracking-[0.25em] text-accent">{s.group}</h3>
-          <ul class="mt-4 flex flex-wrap gap-2">
-            {s.items.map((i) => <li class="rounded bg-slate-800/70 px-2.5 py-1 text-sm text-slate-300">{i}</li>)}
-          </ul>
-        </div>
-      ))}
+      {skills.map((s) => {
+        const logos = s.items.filter((i) => skillIcons[i]);
+        const rest = s.items.filter((i) => !skillIcons[i]);
+        return (
+          <div class="rounded-lg border border-white/5 bg-night-2 p-6 transition-colors hover:border-accent/40" data-fade>
+            <h3 class="font-display text-sm uppercase tracking-[0.25em] text-accent">{s.group}</h3>
+            {logos.length > 0 && (
+              <ul class="mt-5 flex flex-wrap gap-x-2 gap-y-4">
+                {logos.map((i) => <SkillLogo name={i} icon={skillIcons[i]} />)}
+              </ul>
+            )}
+            {rest.length > 0 && (
+              <ul class="mt-5 flex flex-wrap gap-2">
+                {rest.map((i) => <li class="rounded bg-slate-800/70 px-2.5 py-1 text-sm text-slate-300">{i}</li>)}
+              </ul>
+            )}
+          </div>
+        );
+      })}
     </div>
   </StackCard>
 </Base>

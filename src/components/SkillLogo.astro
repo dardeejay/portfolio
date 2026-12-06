@@ -1,0 +1,22 @@
+---
+/** A skill's brand logo on a white tile, with its name underneath. */
+import type { SkillIcon } from "../lib/skill-icons";
+
+interface Props {
+  name: string;
+  icon: SkillIcon;
+}
+const { name, icon } = Astro.props;
+---
+<li class="group flex w-20 flex-col items-center gap-2 text-center">
+  <span class="grid h-14 w-14 place-items-center rounded-xl bg-white shadow-sm ring-1 ring-black/5 transition-transform duration-300 group-hover:-translate-y-1">
+    {"path" in icon ? (
+      <svg viewBox="0 0 24 24" class="h-7 w-7" fill={`#${icon.hex}`} aria-hidden="true">
+        <path d={icon.path} />
+      </svg>
+    ) : (
+      <img src={icon.src} alt="" class="h-8 w-8" width="32" height="32" loading="lazy" decoding="async" />
+    )}
+  </span>
+  <span class="text-xs leading-tight text-slate-300">{name}</span>
+</li>

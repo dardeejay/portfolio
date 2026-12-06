@@ -143,15 +143,17 @@ export const projects: Project[] = [
   },
 ];
 
+/** Skills by group, most important first: the home page shows the first few with logos. */
 export const skills: { group: string; items: string[] }[] = [
   {
-    group: "AI & LLMs",
-    items: ["OpenAI API", "LangChain", "RAG", "AI Agents", "Tool Calling", "MCP", "Text-to-Speech", "Open-weight LLMs", "Weaviate", "Ollama", "LM Studio"],
+    group: "AI & Data Science",
+    items: ["OpenAI API", "LangChain", "LangGraph", "RAG", "AI Agents", "Tool Calling", "MCP", "Text-to-Speech", "Open-weight LLMs", "Vector Databases", "Weaviate", "pgvector", "Ollama", "LM Studio", "Hugging Face", "PyTorch", "TensorFlow", "scikit-learn", "pandas", "NumPy", "Jupyter", "Google Colab", "Matplotlib", "Plotly", "Power BI", "Tableau"],
   },
   { group: "Languages", items: ["TypeScript", "JavaScript", "Python", "PHP", "SQL"] },
-  { group: "Frameworks", items: ["Node.js", "NestJS", "Express", "Next.js", "React", "Django", "WordPress"] },
-  { group: "Data", items: ["PostgreSQL", "SQL Server", "Prisma", "REST APIs", "Job Queues"] },
-  { group: "DevOps & Tools", items: ["Docker", "Linux", "Git", "GitHub Actions", "Coolify", "AWS", "Claude Code", "Postman", "Jest"] },
+  { group: "Frameworks", items: ["Next.js", "NestJS", "React", "WordPress", "Node.js", "React Native", "FastAPI", "Express", "Astro", "Django"] },
+  { group: "Data", items: ["PostgreSQL", "SQL Server", "Supabase", "Redis", "MySQL", "Firebase", "Prisma", "phpMyAdmin", "REST APIs", "Job Queues"] },
+  { group: "DevOps & Tools", items: ["Docker", "GitHub Actions", "AWS", "Claude Code", "Kubernetes", "Coolify", "Linux", "Git", "GitHub", "GitLab", "GCP", "Azure", "Postman", "Jest"] },
+  { group: "Project & Collaboration", items: ["Jira", "Notion", "Slack", "Figma", "Linear", "YouTrack", "Trello", "monday.com", "Obsidian", "Miro", "Google Workspace", "Discord", "Google Meet", "Zoom", "Microsoft Teams"] },
 ];
 
 export const education = [

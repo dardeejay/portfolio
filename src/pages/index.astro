@@ -7,7 +7,12 @@ import Icon from "../components/Icon.astro";
 import Portrait from "../components/Portrait.astro";
 import jupiter from "../assets/jupiter.png";
 import crab from "../assets/crab-nebula.jpg";
-import { profile, experience, projects, nav } from "../data/profile";
+import SkillLogo from "../components/SkillLogo.astro";
+import { profile, experience, projects, nav, skills } from "../data/profile";
+import { skillIcons } from "../lib/skill-icons";
+
+/** The top four logos of each skill group; the full list lives on /about. */
+const stack = skills.map((g) => ({ group: g.group, items: g.items.filter((i) => skillIcons[i]).slice(0, 4) }));
 
 ---
 <Base
@@ -87,6 +92,24 @@ import { profile, experience, projects, nav } from "../data/profile";
         {experience.map((job) => <JobCard job={job} compact />)}
       </div>
       <a href="/experience" class="link-arrow mt-8">View full experience <Icon name="arrow" class="h-4 w-4" /></a>
+    </div>
+  </section>
+
+  <!-- Stack: white card of tool logos -->
+  <section data-stack class="tone-light flex min-h-[100svh] items-center bg-[#f5f5f7] px-6 py-28" aria-labelledby="stack-title">
+    <div class="mx-auto w-full max-w-6xl">
+      <h2 id="stack-title" class="display reveal text-4xl text-slate-100 sm:text-6xl">Skills</h2>
+      <div class="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+        {stack.map((g) => (
+          <div class="border-t border-slate-800 pt-5" data-fade>
+            <h3 class="font-display text-xs uppercase tracking-[0.25em] text-accent">{g.group}</h3>
+            <ul class="mt-5 flex flex-wrap gap-x-2 gap-y-4">
+              {g.items.map((i) => <SkillLogo name={i} icon={skillIcons[i]} />)}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <a href="/about#skills-title" class="link-arrow mt-12">All skills <Icon name="arrow" class="h-4 w-4" /></a>
     </div>
   </section>
 
